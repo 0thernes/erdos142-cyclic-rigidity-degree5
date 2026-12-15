@@ -1,0 +1,7 @@
+name = "CyclicDegree5"
+version = "1.0.0"
+defaultTargets = ["CyclicDegree5"]
+
+[[lean_lib]]
+name = "CyclicDegree5"
+moreLeanArgs = ["-DautoImplicit=false"]

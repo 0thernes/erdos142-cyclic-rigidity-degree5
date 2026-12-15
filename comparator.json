@@ -1,0 +1,20 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "CyclicDegree5",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "CyclicDegree5Challenge.challenge_cyclic_repetition_inequality",
+    "CyclicDegree5Challenge.challenge_no_doubling_pair",
+    "CyclicDegree5Challenge.challenge_degree5_maximizer_barrier"
+  ]
+}

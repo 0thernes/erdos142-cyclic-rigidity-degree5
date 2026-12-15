@@ -1,0 +1,9 @@
+.lake/
+paper/build/
+__pycache__/
+*.pyc
+*.exe
+*.o
+certs/*.drat
+certs/*.cnf
+_tamper_audit_tmp.lean

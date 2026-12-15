@@ -1,0 +1,46 @@
+name: Verify Lean 4.35.0 Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
+
+      - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
+        run: |
+          lake build && lake env lean -DwarningAsError=true CyclicDegree5/VerifyAxioms.lean && lake env lean -DwarningAsError=true lean/Solution.lean && lake env leanchecker --fresh CyclicDegree5
+
+      - name: Verify Lean source hygiene (zero sorry/admit/native_decide/custom axiom)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for p in pathlib.Path(".").rglob("*.lean"):
+              s = p.as_posix()
+              if s.startswith(".lake/") or s == "lean/Challenge.lean":
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              txt = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
+              txt = re.sub(r"--.*", "", txt)
+              for pat in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\bbv_decide\b", r"^\s*axiom\b"]:
+                  if re.search(pat, txt, re.MULTILINE):
+                      bad.append((s, pat))
+          assert not bad, f"Forbidden tokens found: {bad}"
+          print("Hygiene check passed: zero sorry/admit/native_decide/custom axiom.")
+          PY
+
+      - name: Verify SHA-256 cryptographic manifest
+        run: |
+          sha256sum -c CHECKSUMS.sha256

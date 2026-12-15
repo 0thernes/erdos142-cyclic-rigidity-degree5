@@ -1,0 +1,14 @@
+'CyclicDegree5.cyclic_window_isInterval3APFree' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.cyclic_repetition_inequality' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.cyclic_equality_consequences' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.no_doubling_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDegree5.prime_half_window_variance_identity' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.r3_8_le_4' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.unconditional_strict_cyclic_gap_5_to_15' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.repetition_cert_strict_5_to_53' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.degree_threshold_le_5' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.degree_threshold_ge_6' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.degree5_6_exact_constants' does not depend on any axioms
+'CyclicDegree5.count3AP_delete_eq' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.degree5_maximizer_barrier' depends on axioms: [propext, Quot.sound]
+'CyclicDegree5.certified_degree5_excess_N20_to_N60' does not depend on any axioms
