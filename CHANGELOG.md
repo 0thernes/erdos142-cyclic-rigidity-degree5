@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.1] - 2026-12-15
+
+The release aligned the license text with the standard Apache 2.0 license.
+The proofs, computational checks and manuscript are unchanged from version 1.0.0.
+The Lake package retains its original version, 1.0.0.
+
+Cite [the archived software](https://doi.org/10.5281/zenodo.25241432) at commit
+[`433af354d826`](https://github.com/0thernes/erdos142-cyclic-rigidity-degree5/tree/433af354d82698965afeb5fba374859a5fd623f2).
+The archive retains the 1.0.0 labels in `CITATION.cff` and `VERSION`.
+The main branch corrects both labels to match the tag and deposit.
+
 ## [1.0.0] - 2026-12-15
 ### Added
 - Complete zero-Mathlib Lean 4.35.0 formalization (`CyclicDegree5`) resolving Anomalies #22 and #30 (High-Strangeness Frontier of Erdős Problem #142).

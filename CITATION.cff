@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "Odd-Length Cyclic 3-AP Rigidity, the Universal No-Doubling-Pair Theorem, and the Exact Degree-5 Cameron-Erdos Maximizer Barrier"
-version: "1.0.0"
+version: "1.0.1"
+commit: "433af354d82698965afeb5fba374859a5fd623f2"
+doi: "10.5281/zenodo.25241432"
 date-released: "2026-12-15"
 authors:
   - family-names: "Donahue"
