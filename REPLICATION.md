@@ -21,3 +21,14 @@ python3 scripts/verify_cyclic_degree5_oracle.py
 ```bash
 sha256sum -c CHECKSUMS.sha256
 ```
+
+## Verify the tracked tree
+
+Use a clean Linux checkout of the revision you intend to test. Run these commands from the repository root before rebuilding any artifacts.
+
+```bash
+set -euo pipefail
+git ls-files -z -- ':!MANIFEST.sha256' | LC_ALL=C sort -z | xargs -0 -r sha256sum -- | diff -u MANIFEST.sha256 -
+```
+
+The comparison includes every tracked file except `MANIFEST.sha256` itself. A missing, duplicate, extra or altered entry changes the output. An empty diff and exit code zero mean that the contents agree. Verify the commit independently to establish provenance. The earlier `CHECKSUMS.sha256` and the timestamp response retain their original scope. The current inventory does not extend that timestamp.

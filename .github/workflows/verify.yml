@@ -6,11 +6,23 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tracked file coverage and SHA-256 before building
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- ':!MANIFEST.sha256' | LC_ALL=C sort -z | xargs -0 -r sha256sum -- > "$RUNNER_TEMP/tracked.sha256"
+          diff -u MANIFEST.sha256 "$RUNNER_TEMP/tracked.sha256"
 
       - name: Install elan and Lean 4.35.0
         run: |
