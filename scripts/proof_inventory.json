@@ -1,0 +1,31 @@
+{
+  "module": "CyclicDegree5",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "core": [
+    "CyclicDegree5.cyclic_window_isInterval3APFree",
+    "CyclicDegree5.cyclic_repetition_inequality",
+    "CyclicDegree5.cyclic_equality_consequences",
+    "CyclicDegree5.no_doubling_pair",
+    "CyclicDegree5.prime_half_window_variance_identity",
+    "CyclicDegree5.r3_8_le_4",
+    "CyclicDegree5.unconditional_strict_cyclic_gap_5_to_15",
+    "CyclicDegree5.repetition_cert_strict_5_to_53",
+    "CyclicDegree5.degree_threshold_le_5",
+    "CyclicDegree5.degree_threshold_ge_6",
+    "CyclicDegree5.degree5_6_exact_constants",
+    "CyclicDegree5.count3AP_delete_eq",
+    "CyclicDegree5.degree5_maximizer_barrier",
+    "CyclicDegree5.certified_degree5_excess_N20_to_N60",
+    "CyclicDegree5.reject_repeated_point"
+  ],
+  "challenge": [
+    "CyclicDegree5Challenge.challenge_cyclic_repetition_inequality",
+    "CyclicDegree5Challenge.challenge_no_doubling_pair",
+    "CyclicDegree5Challenge.challenge_degree5_maximizer_barrier"
+  ],
+  "solutions": [
+    "CyclicDegree5Solution.challenge_cyclic_repetition_inequality",
+    "CyclicDegree5Solution.challenge_no_doubling_pair",
+    "CyclicDegree5Solution.challenge_degree5_maximizer_barrier"
+  ]
+}

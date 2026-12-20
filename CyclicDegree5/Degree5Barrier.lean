@@ -267,15 +267,14 @@ def deg5Wit60 : List Nat := [1, 2, 3, 4, 5, 6, 12, 13, 14, 15, 17, 18, 19, 38, 4
 
 /-- Exact integer check: B subset [1..N], Nodup, maxDeg3AP <= 5, and 2^|B| * 7^{e(B)} > 2^{r3N} * 8^{e(B)}! -/
 def checkExcessWitness (N r3N : Nat) (B : List Nat) : Bool :=
-  B.all (fun x => 1 ≤ x && x ≤ N) &&
+  decide B.Nodup && B.all (fun x => 1 ≤ x && x ≤ N) &&
   (maxDeg3AP B ≤ 5) &&
   decide (2 ^ B.length * 7 ^ (count3AP B) > 2 ^ r3N * 8 ^ (count3AP B))
 
-/-- Kernel-certified persistent strict excess of the Degree-5 Cameron-Erdos probe across N = 20..60!
-    Highlights:
-      - N = 25 (r3=10): |B|=16, e=18, maxDeg=4, score = 12.532 (+25.3% above r3(25)!)
-      - N = 50 (r3=16): |B|=24, e=24, maxDeg=4, score = 19.377 (+21.1% above r3(50)!)
-      - N = 60 (r3=19): |B|=27, e=29, maxDeg=5, score = 21.413 (+12.7% above r3(60)!) -/
+/-- Duplicating a point cannot increase the size used in a valid witness. -/
+theorem reject_repeated_point : checkExcessWitness 1 1 [1, 1] = false := by decide
+
+/-- Nine exact comparisons against supplied integer benchmarks. -/
 theorem certified_degree5_excess_N20_to_N60 :
     checkExcessWitness 20 9 deg5Wit20 = true ∧
     checkExcessWitness 25 10 deg5Wit25 = true ∧

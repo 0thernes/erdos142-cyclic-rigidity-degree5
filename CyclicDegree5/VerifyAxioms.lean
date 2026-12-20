@@ -19,3 +19,5 @@ import CyclicDegree5
 #print axioms CyclicDegree5.count3AP_delete_eq
 #print axioms CyclicDegree5.degree5_maximizer_barrier
 #print axioms CyclicDegree5.certified_degree5_excess_N20_to_N60
+
+#print axioms CyclicDegree5.reject_repeated_point

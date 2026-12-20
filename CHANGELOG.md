@@ -1,5 +1,13 @@
 # Changelog
 
+### Verification update · 20 December 2026
+
+Check the quantified challenge types and reject unexpected dependencies in continuous integration. Keep the last archived release identifiable.
+
+## Working revision · 20 December 2026
+
+The stronger witness predicate rejects duplicate points. The external mode now requires proof verification for all 12 interval upper bounds, including all nine benchmarks. Clarified proof boundaries and added direct checks of the quantified solution types.
+
 ## [1.0.1] - 2026-12-15
 
 The release aligned the license text with the standard Apache 2.0 license.

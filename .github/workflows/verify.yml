@@ -12,6 +12,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,10 +50,25 @@ jobs:
               for pat in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\bbv_decide\b", r"^\s*axiom\b"]:
                   if re.search(pat, txt, re.MULTILINE):
                       bad.append((s, pat))
-          assert not bad, f"Forbidden tokens found: {bad}"
+          if bad:
+              raise SystemExit(f"Forbidden tokens found: {bad}")
           print("Hygiene check passed: zero sorry/admit/native_decide/custom axiom.")
           PY
 
-      - name: Verify SHA-256 cryptographic manifest
+      - name: Recompute interval bounds and verify each DRAT proof
+        shell: bash
         run: |
-          sha256sum -c CHECKSUMS.sha256
+          set -euo pipefail
+          export CADICAL="$(lean --print-prefix)/bin/cadical"
+          test -x "$CADICAL"
+          export DRAT_TRIM="$RUNNER_TEMP/drat-trim"
+          src="$RUNNER_TEMP/drat-trim.c"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://raw.githubusercontent.com/marijnheule/drat-trim/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim.c' -o "$src"
+          echo "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee  $src" | sha256sum -c -
+          cc -O2 "$src" -o "$DRAT_TRIM"
+          export PATH="$(dirname "$CADICAL"):$RUNNER_TEMP:$PATH"
+          python3 -I -B -O scripts/verify_cyclic_degree5_oracle.py --anchors
+
+      - name: Check the challenge types, dependency inventory and rejection controls
+        run: python3 -I -B -O scripts/verify_proofs.py
